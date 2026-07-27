@@ -1,16 +1,14 @@
 <?php
+
+include_once("./functions.php");
+
 $generated_password = "";
 
 if (isset($_GET['pw-length']) && $_GET['pw-length'] > 0) {
 
-    $characters = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!?&%$<>^+-*/()[]{}';
-
-    for ($i = 0; $i < $_GET['pw-length']; $i++) {
-        $random_character = rand(0, strlen($characters) - 1);
-        $picked_character = $characters[$random_character];
-        $generated_password .= $picked_character;
-    }
+    $generated_password = generatePassword($_GET['pw-length']);
 }
+
 
 
 ?>
