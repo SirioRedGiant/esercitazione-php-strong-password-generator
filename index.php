@@ -2,11 +2,17 @@
 
 include_once("./functions.php");
 
+session_start();
+
 $generated_password = "";
 
 if (isset($_GET['pw-length']) && $_GET['pw-length'] > 0) {
 
     $generated_password = generatePassword($_GET['pw-length']);
+
+    $_SESSION['password'] = $generated_password;
+
+    header('Location:./result.php');
 }
 
 
@@ -30,15 +36,7 @@ if (isset($_GET['pw-length']) && $_GET['pw-length'] > 0) {
             <input type="number" name="pw-length" id="pw-length" min="4" max="40">
             <button type="submit">Genera</button>
         </form>
-        <?php
-        if (strlen($generated_password) > 0) {
-        ?>
-            <div class="alert alert-success mt-3">
-                La tua password è: <strong><?php echo $generated_password ?></strong>
-            </div>
-        <?php
-        }
-        ?>
+
         <?php
         if (isset($_GET['pw-length']) && strlen($generated_password) === 0) {
         ?>
