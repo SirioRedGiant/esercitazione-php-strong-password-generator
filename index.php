@@ -6,13 +6,20 @@ session_start();
 
 $generated_password = "";
 
-if (isset($_GET['pw-length']) && $_GET['pw-length'] > 0) {
+if (isset($_GET['pw-length']) && $_GET['pw-length'] >= 4) {
 
-    $generated_password = generatePassword($_GET['pw-length']);
+    $letters = isset($_GET['letters']);
+    $numbers = isset($_GET['numbers']);
+    $symbols = isset($_GET['symbols']);
+
+    $generated_password = generatePassword($_GET['pw-length'], $letters, $numbers, $symbols);
+}
+
+
+if ($generated_password !== "") {
 
     $_SESSION['password'] = $generated_password;
-
-    header('Location:./result.php');
+    header('Location: ./result.php');
 }
 
 
@@ -32,6 +39,20 @@ if (isset($_GET['pw-length']) && $_GET['pw-length'] > 0) {
     <div class="container mt-5">
         <h1>Generatore password efficaci</h1>
         <form action="" method="GET">
+            <div class="my-3">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="letters" id="letters" value="1" checked>
+                    <label class="form-check-label" for="letters">Lettere</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="numbers" id="numbers" value="1" checked>
+                    <label class="form-check-label" for="numbers">Numeri</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="symbols" id="symbols" value="1" checked>
+                    <label class="form-check-label" for="symbols">Simboli</label>
+                </div>
+            </div>
             <label for="pw-length">Lunghezza Password:</label>
             <input type="number" name="pw-length" id="pw-length" min="4" max="40">
             <button type="submit">Genera</button>
